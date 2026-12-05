@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Draco18s.AoCLib;
 
@@ -52,5 +53,16 @@ public static class Extentions {
 		}
 
 		return new Vector2(0, 0);
+	}
+
+	public static List<string> SplitIntoChunks(this string input, int chunkSize)
+	{
+		List<string> chunks = new List<string>();
+		for (int i = 0; i < input.Length; i += chunkSize)
+		{
+			int length = Math.Min(chunkSize, input.Length - i);
+			chunks.Add(input.Substring(i, length));
+		}
+		return chunks;
 	}
 }

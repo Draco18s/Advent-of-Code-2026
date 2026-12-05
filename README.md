@@ -6,9 +6,18 @@ https://adventofcode.com/2026/
 *Note: AoC no longer has a global leaderboard. As such I'll be recording my times under my friend-group schema where part 2's time does not include part 1's (and where part 1 estimates a starting time based on group median completion time--or my own manual approximations when neccessary).*
 
 ```
-      --------Part 1---------   --------Part 2---------
-Day       Time    Rank  Score       Time    Rank  Score
- 1    
+Day   -Part 1-   -Part 2-
+  1   00:03:20   00:03:56
+  2   00:14:04   00:18:55
+  3   00:08:23   01:03:32
+  4   00:29:07   00:30:30
+  5   00:20:17   00:22:04
 ```
 
-*Day 1: *  
+*Day 1: Quick and easy*  
+*Day 2: Took a hot minute to figure out how to compute each step*  
+*Day 3: Part 2, I had the right approach the whole time, but had some kind of math error somewhere that kept failing to get the right answer, ended up rewriting it and had it work perfectly on the 2nd try (due to an off-by-1 error)*
+*Day 4: Oh this was easy. Was just a matter of writing the loops correctly.*
+*Day 4: Oh this was easy. Was just a matter of writing the loops correctly. Again. Oh and getting the regex correct. Rank 750-ish?*
+
+https://girlcockx.com/ReinBourne/status/2127717373599760832	

@@ -13,12 +13,12 @@ namespace AdventofCode2025 {
 	static class Program {
 		private const bool CUSTOM_LEADERBOARD = true;
 		private const float MAX_EXPECTED = 3f;
-		private const string year = "2025";
+		private const string year = "2026";
 		private static readonly Uri baseAddress = new Uri("https://adventofcode.com");
 		private const string leaderboardURI = "{0}/leaderboard/private/view/{1}.json";
 		private static Dictionary<string,List<string>> conf;
 		
-		private static string puzzleNum = "1";
+		private static string puzzleNum = "5";
 
 		static void Main(string[] args) {
 			/*** DAY 1 IMPORTANT NOTE: DO THIS BEFORE STARTING ***/
