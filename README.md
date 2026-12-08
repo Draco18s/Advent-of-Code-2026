@@ -12,12 +12,16 @@ Day   -Part 1-   -Part 2-
   3   00:08:23   01:03:32
   4   00:29:07   00:30:30
   5   00:20:17   00:22:04
+  6   01:57:35   02:02:48
+  7   00:26:21          -
+  8   00:08:52   02:11:10
 ```
 
 *Day 1: Quick and easy*  
 *Day 2: Took a hot minute to figure out how to compute each step*  
 *Day 3: Part 2, I had the right approach the whole time, but had some kind of math error somewhere that kept failing to get the right answer, ended up rewriting it and had it work perfectly on the 2nd try (due to an off-by-1 error)*
 *Day 4: Oh this was easy. Was just a matter of writing the loops correctly.*
-*Day 4: Oh this was easy. Was just a matter of writing the loops correctly. Again. Oh and getting the regex correct. Rank 750-ish?*
-
-https://girlcockx.com/ReinBourne/status/2127717373599760832	
+*Day 5: Oh this was easy. Was just a matter of writing the loops correctly. Again. Oh and getting the regex correct. Rank 750-ish?*
+*Day 6: Part 1 was somewhat of a nightmare. Part 2 I got lucky with.*
+*Day 7: Oh heck you, part 2.*
+*Day 7: Actually nearly solved part 2 almost an hour earlier...I was just off by 1 index and reversed.*

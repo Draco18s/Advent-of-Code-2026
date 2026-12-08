@@ -9,6 +9,8 @@ namespace Draco18s.AoCLib {
 		public static readonly Vector2 RIGHT = new Vector2(1, 0);
 		public static readonly Vector2 UP = new Vector2(0, -1);
 		public static readonly Vector2 DOWN = new Vector2(0, 1);
+		public static Vector2 POSINF = new Vector2(int.MaxValue, int.MaxValue);
+		public static Vector2 NEGINF = new Vector2(int.MinValue, int.MinValue);
 
 		public readonly int x;
 		public readonly int y;
