@@ -20,7 +20,7 @@ namespace Draco18s.AoCLib {
 		public static EdgeHandler returnInf = () => int.MaxValue;
 		public static EdgeHandler returnNegInf = () => int.MinValue;
 
-		public static readonly Vector2[] FACING = new[] { Vector2.RIGHT, Vector2.LEFT, Vector2.UP, Vector2.DOWN };
+		public static readonly (Vector2,char)[] FACING = new[] { (Vector2.RIGHT,'R'), (Vector2.DOWN,'D'), (Vector2.LEFT,'L'), (Vector2.UP,'U') };
 
 		public Grid(int w, int h, int offx=0, int offy=0) {
 			width = w;
@@ -348,9 +348,10 @@ namespace Draco18s.AoCLib {
 
 		public IEnumerator<(int x, int y, char c)> GetEnumerator()
 		{
-			for (int x = MinX; x < MaxX; x++)
+
+			for (int y = MinY; y < MaxY; y++)
 			{
-				for (int y = MinY; y < MaxY; y++)
+				for (int x = MinX; x < MaxX; x++)
 				{
 					yield return (x, y, (char)this[x, y, true, returnZero]);
 				}
@@ -436,8 +437,10 @@ namespace Draco18s.AoCLib {
 			return FloodFill(_x, _y, fillValue, shouldFill, returnNegInf,allowDiagonals);
 		}
 
+		public delegate int FillHandler(Vector2 current, Vector2 candidate);
+		public delegate bool ShouldFillPos(Vector2 current, Vector2 candidate, int currentValue, int candidateValue);
 
-		public long FloodFill(Vector2 pos, Func<Vector2, Vector2, int> fillValue, Func<Vector2, Vector2, int, int, bool> shouldFill, EdgeHandler edgeHandler, bool allowDiagonals = false)
+		public long FloodFill(Vector2 pos, FillHandler fillValue, ShouldFillPos shouldFill, EdgeHandler edgeHandler, bool allowDiagonals = false)
 		{
 			long size = 1;
 
@@ -450,7 +453,7 @@ namespace Draco18s.AoCLib {
 				Vector2 p = open[0];
 				open.RemoveAt(0);
 
-				int L = this[pos];
+				int L = this[p];
 				int v;
 
 				if (p.x >= this.MaxX || p.y >= this.MaxY || p.x < this.MinX || p.y < this.MinY) continue;
@@ -461,53 +464,61 @@ namespace Draco18s.AoCLib {
 				int S = (p.y == this.MaxY - 1) ? edgeHandler() : this[p.x, p.y + 1];
 				int E = (p.x == this.MaxX - 1) ? edgeHandler() : this[p.x + 1, p.y];
 				
-				if (shouldFill(new Vector2(p.x, p.y-1), new Vector2(p.x, p.y), L, N))
+				if (shouldFill(new Vector2(p.x, p.y), new Vector2(p.x, p.y-1), L, N))
 				{
-					if (p.y - 1 < this.MinY) continue;
-					v = fillValue(new Vector2(p.x, p.y), new Vector2(p.x, p.y - 1));
-					if (v != this[p.x, p.y - 1])
+					if (p.y - 1 >= this.MinY)
 					{
-						open.Add(new Vector2(p.x, p.y - 1));
-						size++;
-					}
+						v = fillValue(new Vector2(p.x, p.y), new Vector2(p.x, p.y - 1));
+						if (v != this[p.x, p.y - 1])
+						{
+							open.Add(new Vector2(p.x, p.y - 1));
+							size++;
+						}
 
-					this[p.x, p.y - 1] = v;
+						this[p.x, p.y - 1] = v;
+					}
 				}
-				if (shouldFill(new Vector2(p.x, p.y + 1), new Vector2(p.x, p.y), L, S))
+				if (shouldFill(new Vector2(p.x, p.y), new Vector2(p.x, p.y + 1), L, S))
 				{
-					if (p.y + 1 >= this.MaxY) continue;
-					v = fillValue(new Vector2(p.x, p.y), new Vector2(p.x, p.y + 1));
-					if (v != this[p.x, p.y + 1])
+					if (p.y + 1 < this.MaxY)
 					{
-						open.Add(new Vector2(p.x, p.y + 1));
-						size++;
-					}
+						v = fillValue(new Vector2(p.x, p.y), new Vector2(p.x, p.y + 1));
+						if (v != this[p.x, p.y + 1])
+						{
+							open.Add(new Vector2(p.x, p.y + 1));
+							size++;
+						}
 
-					this[p.x, p.y + 1] = v;
+						this[p.x, p.y + 1] = v;
+					}
 				}
-				if (shouldFill(new Vector2(p.x - 1, p.y), new Vector2(p.x, p.y), L, W))
+				if (shouldFill(new Vector2(p.x, p.y), new Vector2(p.x - 1, p.y), L, W))
 				{
-					if (p.x - 1 < this.MinX) continue;
-					v = fillValue(new Vector2(p.x, p.y), new Vector2(p.x - 1, p.y));
-					if (v != this[p.x - 1, p.y])
+					if (p.x - 1 >= this.MinX)
 					{
-						open.Add(new Vector2(p.x - 1, p.y));
-						size++;
-					}
+						v = fillValue(new Vector2(p.x, p.y), new Vector2(p.x - 1, p.y));
+						if (v != this[p.x - 1, p.y])
+						{
+							open.Add(new Vector2(p.x - 1, p.y));
+							size++;
+						}
 
-					this[p.x - 1, p.y] = v;
+						this[p.x - 1, p.y] = v;
+					}
 				}
-				if (shouldFill(new Vector2(p.x + 1, p.y), new Vector2(p.x, p.y), L, E))
+				if (shouldFill(new Vector2(p.x, p.y), new Vector2(p.x + 1, p.y), L, E))
 				{
-					if (p.x + 1 >= this.MaxX) continue;
-					v = fillValue(new Vector2(p.x, p.y), new Vector2(p.x + 1, p.y));
-					if (v != this[p.x + 1, p.y])
+					if (p.x + 1 < this.MaxX)
 					{
-						open.Add(new Vector2(p.x + 1, p.y));
-						size++;
-					}
+						v = fillValue(new Vector2(p.x, p.y), new Vector2(p.x + 1, p.y));
+						if (v != this[p.x + 1, p.y])
+						{
+							open.Add(new Vector2(p.x + 1, p.y));
+							size++;
+						}
 
-					this[p.x + 1, p.y] = v;
+						this[p.x + 1, p.y] = v;
+					}
 				}
 				//Console.WriteLine(this.ToString("char+32"));
 			}
@@ -733,6 +744,11 @@ namespace Draco18s.AoCLib {
 			}
 		}
 
+		public delegate bool IsWalkable(Vector2 pos);
+		public delegate bool CanMove(Vector2 current, Vector2 next);
+		public delegate int MoveCost(Vector2 current, Vector2 next, Vector2 currentFacing, Vector2 nextFacing);
+		public delegate bool IsDestination(Vector2 pos, int value);
+
 		/// <summary>
 		/// Find a path from S to E
 		/// </summary>
@@ -740,7 +756,7 @@ namespace Draco18s.AoCLib {
 		/// <param name="end">End Pos</param>
 		/// <param name="isWalkable">(pos) => return if pos is walkable / open space / not a wall</param>
 		/// <returns>List of all minimal distance paths</returns>
-		public IEnumerable<PathNode> FindShortestPath(Vector2 start, Vector2 end, Func<Vector2, bool> isWalkable)
+		public IEnumerable<PathNode> FindShortestPath(Vector2 start, Vector2 end, IsWalkable isWalkable)
 		{
 			return FindShortestPath(start, end, Vector2.ZERO, (_,p2) => isWalkable(p2), (_, _, _, _) => 1);
 		}
@@ -750,10 +766,11 @@ namespace Draco18s.AoCLib {
 		/// </summary>
 		/// <param name="start">Start Pos</param>
 		/// <param name="end">End Pos</param>
+		/// <param name="fa">Facing direction</param>
 		/// <param name="canMove">(currentPosition, nextPosition) => return if move is allowed</param>
 		/// <param name="getCost">(currentPosition, nextPosition, currentFacing, nextFacing) => return move cost</param>
 		/// <returns>List of all minimal distance paths</returns>
-		public IEnumerable<PathNode> FindShortestPath(Vector2 start, Vector2 end, Vector2 fa, Func<Vector2, Vector2, bool> canMove, Func<Vector2, Vector2, Vector2, Vector2, int> getCost)
+		public IEnumerable<PathNode> FindShortestPath(Vector2 start, Vector2 end, Vector2 fa, CanMove canMove, MoveCost getCost)
 		{
 			//always return a non-empty list. a no-path result is simply a node at the start with maximum cost
 			List<PathNode> paths = new List<PathNode>()
@@ -781,7 +798,7 @@ namespace Draco18s.AoCLib {
 				}
 				if(p.pos == end)
 					paths.Add(p);
-				foreach (Vector2 d in FACING)
+				foreach ((Vector2 d, char _) in FACING)
 				{
 					if (!IsInside(p.pos + d)) continue;
 					if(!canMove(p.pos, p.pos + d)) continue;
@@ -804,6 +821,65 @@ namespace Draco18s.AoCLib {
 					}
 				}
 				open.Sort((b,a) => a.cost.CompareTo(b.cost));
+			}
+
+			IOrderedEnumerable<PathNode> or = paths.OrderBy(p => p.cost);
+			int m = or.First().cost;
+			return or.TakeWhile(p => p.cost == m);
+			//return paths.GroupBy(o => o.cost).OrderBy(g => g.Key).Select(g => g.First());
+		}
+
+		public IEnumerable<PathNode> FindShortestPath(Vector2 start, IsDestination isDestination, Vector2 fa, CanMove canMove, MoveCost getCost)
+		{
+			//always return a non-empty list. a no-path result is simply a node at the start with maximum cost
+			List<PathNode> paths = new List<PathNode>()
+			{
+				new PathNode(
+					start,
+					fa,
+					int.MaxValue
+				)
+			};
+
+			List<PathNode> open = new List<PathNode>();
+			Dictionary<Vector2, PathNode> closed = new Dictionary<Vector2, PathNode>();
+			open.Add(new PathNode(
+				start,
+				0
+			));
+			while (open.Count > 0)
+			{
+				PathNode p = open[^1];
+				open.Remove(p);
+				if (!closed.ContainsKey(p.pos) || closed[p.pos].cost > p.cost)
+				{
+					closed[p.pos] = p;
+				}
+				if (isDestination(p.pos, this[p.pos]))
+					paths.Add(p);
+				foreach ((Vector2 d, char _) in FACING)
+				{
+					if (!IsInside(p.pos + d)) continue;
+					if (!canMove(p.pos, p.pos + d)) continue;
+
+					int q = closed.ContainsKey(p.pos + d) ? closed[p.pos + d].cost : int.MaxValue;
+					int v = open.Where(o => o.pos == p.pos + d).DefaultIfEmpty(new PathNode(
+						Vector2.ZERO,
+						int.MaxValue
+					)).Min(o => o.cost);
+					q = Math.Min(q, v);
+					int cost = getCost(p.pos, p.pos + d, p.dir, d);
+					if (q > p.cost + cost)
+					{
+						open.Add(new PathNode(
+							p.pos + d,
+							d,
+							p.cost + cost,
+							p
+						));
+					}
+				}
+				open.Sort((b, a) => a.cost.CompareTo(b.cost));
 			}
 
 			IOrderedEnumerable<PathNode> or = paths.OrderBy(p => p.cost);
