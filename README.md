@@ -28,6 +28,7 @@ Day   -Part 1-     -Part 2-
 *Day 6: Part 1 was somewhat of a nightmare. Part 2 I got lucky with.*
 *Day 7: Oh heck you, part 2.*
 *Day 8: Actually nearly solved part 2 almost an hour earlier...I was just off by 1 index and reversed.*
-*Day 9: Part 1 wasn't so bad, just took some trial and error. Part 2... yeah... no. EDIT: finished it by hand, wasn't actually that bad.*
+*Day 9: Part 1 wasn't so bad, just took some trial and error. Part 2... yeah... no. EDIT: finished it by hand, wasn't actually that bad. A time consuming pain to convert to box drawing characters, screenshot, paint over, check for loops, push changes back to the text, repeat... But it was just so much easier to use the meat computer.*
 *Day 10: Part 1 wasn't so bad. Part 2... looks easy, and I have something that will produce an answer before the end of the universe. Which isn't saying much.*
 *Day 11: Part 2 on this one required some intense research to figure out how to keep the memory footprint small enough to actually solve. Crickey.*
+*Day 12: No.*
